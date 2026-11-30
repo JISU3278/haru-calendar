@@ -1,13 +1,13 @@
 :root {
   color-scheme: light;
-  /* 기본 테마색 #4F67F0: 흰 글씨와 대비 4.63:1 (접근성 AA). colors.js themeVars 계산값과 같게 */
-  --primary: #4F67F0;
-  --primary-strong: #4A61E2;
-  --primary-soft: #D8DEFC;
+  /* 기본 테마색 #4D69FF (colors.js themeVars 계산값과 같게) */
+  --primary: #4D69FF;
+  --primary-strong: #4863F0;
+  --primary-soft: #D8DEFF;
   --primary-ink: #FFFFFF;
-  --primary-soft-ink: #181F48;
-  /* 글자가 올라가는 버튼 배경 (직접 고른 밝은 테마색이면 colors.js가 더 진하게 계산) */
-  --primary-solid: #4F67F0;
+  --primary-soft-ink: #17204D;
+  /* 글자가 올라가는 버튼 배경: 흰 글씨 대비 4.55:1 (접근성 AA)이 되게 아주 살짝 진하게 */
+  --primary-solid: #4B67FA;
   --bg: #FFFFFF;
   /* 회색: 아래 값은 웜톤. 기본은 뉴트럴(index.html의 data-gray), [data-gray]에서 바뀜 */
   --surface: #FAF8F2;

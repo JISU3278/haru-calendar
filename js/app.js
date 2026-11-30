@@ -56,7 +56,7 @@ function applyGray(g) {
 }
 applyGray(readGray());
 
-// 테마색 적용 (설정에서 고른 색, 없으면 기본 파랑 #4F67F0)
+// 테마색 적용 (설정에서 고른 색, 없으면 기본 파랑 #4D69FF)
 function readTheme() {
   try {
     const v = localStorage.getItem(THEME_KEY);
