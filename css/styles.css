@@ -1,12 +1,13 @@
 :root {
   color-scheme: light;
-  --primary: #FFCA2A;
-  --primary-strong: #F0B400;
-  --primary-soft: #FFF5D1;
-  --primary-ink: #3D2F00;
-  --primary-soft-ink: #3D2F00;
+  /* 기본 테마색 #637BFF (colors.js themeVars로 계산한 값과 같게) */
+  --primary: #637BFF;
+  --primary-strong: #5D74F0;
+  --primary-soft: #DDE2FF;
+  --primary-ink: #FFFFFF;
+  --primary-soft-ink: #1E254D;
   --bg: #FFFFFF;
-  /* 회색 (기본: 웜톤) — 아래 [data-gray]에서 쿨톤·뉴트럴로 바뀜 */
+  /* 회색: 아래 값은 웜톤. 기본은 뉴트럴(index.html의 data-gray), [data-gray]에서 바뀜 */
   --surface: #FAF8F2;
   --line: #EFEADD;
   --text: #1E1B16;

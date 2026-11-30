@@ -41,13 +41,13 @@ const THEME_KEY = 'haru.theme';
 const GRAY_KEY = 'haru.gray';
 const GRAYS = { cool: '쿨톤', neutral: '뉴트럴', warm: '웜톤' };
 
-// 회색 톤 (기본: 웜톤)
+// 회색 톤 (기본: 뉴트럴)
 function readGray() {
   try {
     const v = localStorage.getItem(GRAY_KEY);
-    return v in GRAYS ? v : 'warm';
+    return v in GRAYS ? v : 'neutral'; // 기본: 뉴트럴
   } catch {
-    return 'warm';
+    return 'neutral';
   }
 }
 function applyGray(g) {
@@ -56,7 +56,7 @@ function applyGray(g) {
 }
 applyGray(readGray());
 
-// 테마색 적용 (설정에서 고른 색, 없으면 기본 노랑)
+// 테마색 적용 (설정에서 고른 색, 없으면 기본 파랑 #637BFF)
 function readTheme() {
   try {
     const v = localStorage.getItem(THEME_KEY);
@@ -68,7 +68,7 @@ function readTheme() {
 function applyTheme(hex) {
   const isDefault = hex.toUpperCase() === DEFAULT_THEME.toUpperCase();
   for (const [k, v] of Object.entries(themeVars(hex))) {
-    // 기본 노랑은 styles.css에 맞춰 둔 원래 값을 그대로 씀
+    // 기본 테마색은 styles.css에 맞춰 둔 값을 그대로 씀
     if (isDefault) document.documentElement.style.removeProperty(k);
     else document.documentElement.style.setProperty(k, v);
   }
@@ -1319,7 +1319,7 @@ function openSettingsSheet() {
       const g = b.dataset.gray;
       applyGray(g);
       try {
-        if (g === 'warm') localStorage.removeItem(GRAY_KEY);
+        if (g === 'neutral') localStorage.removeItem(GRAY_KEY);
         else localStorage.setItem(GRAY_KEY, g);
       } catch { /* 저장 실패는 무시 */ }
       $$('.gray-seg button', sheet).forEach((x) => {

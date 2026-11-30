@@ -10,7 +10,7 @@ export const COLORS = [
   '#9AA5B1',
 ];
 
-export const DEFAULT_COLOR = COLORS[0];
+export const DEFAULT_COLOR = '#5B9CF2'; // 새 일정·할 일·가져오기의 기본 색 (색상표의 파랑)
 
 export function hexToRgb(hex) {
   const h = hex.replace('#', '');
@@ -31,7 +31,7 @@ export function inkOn(hex) {
 }
 
 // 테마색: 고른 색 하나로 버튼·강조색 4가지를 만듦
-export const DEFAULT_THEME = COLORS[0];
+export const DEFAULT_THEME = '#637BFF'; // 앱 기본 테마색 (아이콘 파랑). 새 일정 기본 색은 따로 DEFAULT_COLOR
 const mix = (hex, to, amount) => {
   const t = hexToRgb(to);
   const [r, g, b] = hexToRgb(hex).map((v, i) => Math.round(v + (t[i] - v) * amount));
