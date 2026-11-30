@@ -234,10 +234,29 @@ function hsvToRgb(h, s, v) {
   return [(r + m) * 255, (g + m) * 255, (b + m) * 255];
 }
 
+// 최근 사용한 테마색 (이 기기에만 저장, 최대 8개, 최근 것이 앞)
+const RECENT_KEY = 'haru.recentThemes';
+const RECENT_MAX = 8;
+function readRecent() {
+  try {
+    const a = JSON.parse(localStorage.getItem(RECENT_KEY) || '[]');
+    return Array.isArray(a) ? a.filter((c) => /^#[0-9a-f]{6}$/i.test(c)) : [];
+  } catch {
+    return [];
+  }
+}
+function pushRecent(hex) {
+  const c = hex.toUpperCase();
+  const list = [c, ...readRecent().map((x) => x.toUpperCase()).filter((x) => x !== c)].slice(0, RECENT_MAX);
+  try { localStorage.setItem(RECENT_KEY, JSON.stringify(list)); } catch { /* 저장 실패는 무시 */ }
+}
+
 function openColorPicker(input) {
   const original = /^#[0-9a-f]{6}$/i.test(input.value) ? input.value : '#ffca2a';
   let [h, s, v] = rgbToHsv(...hexToRgb(original));
-  const current = () => rgbToHex(...hsvToRgb(h, s, v));
+  let exact = original; // 최근 색을 고르면 그 값 그대로 (색 변환 반올림으로 1씩 어긋나지 않게)
+  const current = () => exact || rgbToHex(...hsvToRgb(h, s, v));
+  const recent = readRecent();
 
   openPicker(`
     <div class="pk-bar">
@@ -247,7 +266,10 @@ function openColorPicker(input) {
     </div>
     <div class="cp-area" data-area><span class="cp-knob" data-area-knob></span></div>
     <div class="cp-hue" data-hue><span class="cp-knob" data-hue-knob></span></div>
-    <div class="cp-row"><span class="cp-preview" data-preview></span><span class="cp-hex" data-hex></span></div>`, (box, close, wrap) => {
+    <div class="cp-row"><span class="cp-preview" data-preview></span><span class="cp-hex" data-hex></span></div>
+    ${recent.length ? `
+    <p class="cp-recent-label">최근 사용한 색</p>
+    <div class="cp-recent">${recent.map((c) => `<button type="button" class="cp-swatch" data-recent="${c}" style="background:${c}" aria-label="${c}"></button>`).join('')}</div>` : ''}`, (box, close, wrap) => {
     const area = box.querySelector('[data-area]');
     const hue = box.querySelector('[data-hue]');
     const paint = () => {
@@ -256,6 +278,7 @@ function openColorPicker(input) {
       box.querySelector('[data-hue-knob]').style.cssText = `left:${(h / 360) * 100}%;background:hsl(${h}, 100%, 50%)`;
       box.querySelector('[data-preview]').style.background = current();
       box.querySelector('[data-hex]').textContent = current().toUpperCase();
+      box.querySelectorAll('[data-recent]').forEach((b) => b.classList.toggle('on', b.dataset.recent.toUpperCase() === current().toUpperCase()));
       setValue(input, current(), { live: true }); // 고르는 동안 앱 색도 바로 바뀜
     };
     const drag = (el, onMove) => {
@@ -265,6 +288,7 @@ function openColorPicker(input) {
         const move = (ev) => {
           const r = el.getBoundingClientRect();
           onMove(Math.min(1, Math.max(0, (ev.clientX - r.left) / r.width)), Math.min(1, Math.max(0, (ev.clientY - r.top) / r.height)));
+          exact = null; // 직접 고르기 시작하면 영역·막대 값을 씀
           paint();
         };
         move(e);
@@ -276,8 +300,20 @@ function openColorPicker(input) {
     drag(area, (x, y) => { s = x; v = 1 - y; });
     drag(hue, (x) => { h = Math.min(359.9, x * 360); });
     paint();
+    // 최근 색 탭 → 그 색으로 (완료를 눌러야 저장)
+    box.addEventListener('click', (e) => {
+      const b = e.target.closest('[data-recent]');
+      if (!b) return;
+      exact = b.dataset.recent;
+      [h, s, v] = rgbToHsv(...hexToRgb(exact));
+      paint();
+    });
     const cancel = () => { setValue(input, original, { live: true }); close(); };
-    box.querySelector('[data-done]').addEventListener('click', () => { setValue(input, current()); close(); });
+    box.querySelector('[data-done]').addEventListener('click', () => {
+      pushRecent(current());
+      setValue(input, current());
+      close();
+    });
     box.querySelector('[data-cancel]').addEventListener('click', cancel);
     wrap.querySelector('.picker-backdrop').addEventListener('click', cancel);
   });
