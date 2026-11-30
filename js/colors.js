@@ -31,14 +31,34 @@ export function inkOn(hex) {
 }
 
 // 테마색: 고른 색 하나로 버튼·강조색 4가지를 만듦
-export const DEFAULT_THEME = '#637BFF'; // 앱 기본 테마색 (아이콘 파랑). 새 일정 기본 색은 따로 DEFAULT_COLOR
+export const DEFAULT_THEME = '#4F67F0'; // 앱 기본 테마색 (아이콘 파랑을 흰 글씨 대비 4.63:1이 되게 조금 진하게). 새 일정 기본 색은 따로 DEFAULT_COLOR
 const mix = (hex, to, amount) => {
   const t = hexToRgb(to);
   const [r, g, b] = hexToRgb(hex).map((v, i) => Math.round(v + (t[i] - v) * amount));
   return `#${[r, g, b].map((v) => v.toString(16).padStart(2, '0')).join('')}`;
 };
+// 상대 휘도·대비 (WCAG)
+const lum = (hex) => {
+  const c = hexToRgb(hex).map((v) => v / 255).map((v) => (v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4));
+  return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2];
+};
+export const contrast = (a, b) => {
+  const x = lum(a); const y = lum(b);
+  return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05);
+};
+// 흰 글씨가 올라갈 배경: 대비 4.5:1이 될 때까지 조금씩 어둡게
+function solidFor(hex) {
+  if (inkOn(hex) !== '#FFFFFF') return hex; // 밝은 색은 진한 글씨라 그대로
+  for (let k = 0; k <= 0.6; k += 0.02) {
+    const c = mix(hex, '#000000', k);
+    if (contrast(c, '#FFFFFF') >= 4.5) return c;
+  }
+  return mix(hex, '#000000', 0.6);
+}
+
 export function themeVars(hex) {
   return {
+    '--primary-solid': solidFor(hex),
     '--primary': hex,
     '--primary-strong': mix(hex, '#000000', 0.06),
     '--primary-soft': mix(hex, '#FFFFFF', 0.78),

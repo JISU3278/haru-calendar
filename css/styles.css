@@ -1,11 +1,13 @@
 :root {
   color-scheme: light;
-  /* 기본 테마색 #637BFF (colors.js themeVars로 계산한 값과 같게) */
-  --primary: #637BFF;
-  --primary-strong: #5D74F0;
-  --primary-soft: #DDE2FF;
+  /* 기본 테마색 #4F67F0: 흰 글씨와 대비 4.63:1 (접근성 AA). colors.js themeVars 계산값과 같게 */
+  --primary: #4F67F0;
+  --primary-strong: #4A61E2;
+  --primary-soft: #D8DEFC;
   --primary-ink: #FFFFFF;
-  --primary-soft-ink: #1E254D;
+  --primary-soft-ink: #181F48;
+  /* 글자가 올라가는 버튼 배경 (직접 고른 밝은 테마색이면 colors.js가 더 진하게 계산) */
+  --primary-solid: #4F67F0;
   --bg: #FFFFFF;
   /* 회색: 아래 값은 웜톤. 기본은 뉴트럴(index.html의 data-gray), [data-gray]에서 바뀜 */
   --surface: #FAF8F2;
@@ -211,7 +213,7 @@ svg { display: block; }
 
 .kind-seg { display: grid; grid-template-columns: 1fr 1fr; gap: 2px; padding: 3px; margin: 2px 0 12px; border-radius: 12px; background: var(--surface); border: 1px solid var(--line); }
 .kind-seg button { height: 38px; border-radius: 9px; font-size: 15px; font-weight: 700; color: var(--muted); }
-.kind-seg button.on { background: var(--primary); color: var(--primary-ink); box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08); }
+.kind-seg button.on { background: var(--primary-solid); color: var(--primary-ink); box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08); }
 
 /* ───── 주간 ───── */
 .week { padding: 4px 16px calc(110px + var(--safe-bottom)); }
@@ -221,7 +223,7 @@ svg { display: block; }
 .wday-head .dn { width: 34px; height: 34px; line-height: 34px; text-align: center; border-radius: 50%; font-size: 18px; font-weight: 800; }
 .wday.sun .wd, .wday.sun .dn { color: var(--sun); }
 .wday.sat .wd, .wday.sat .dn { color: var(--sat); }
-.wday.today .dn { background: var(--primary); color: var(--primary-ink); }
+.wday.today .dn { background: var(--primary-solid); color: var(--primary-ink); }
 .wday-body { flex: 1; min-width: 0; }
 .wday-body .tasks { gap: 6px; padding-bottom: 16px; } /* 일정 아래 빈 곳: 눌러서 일정 추가 */
 .wday-body .task { padding: 9px 10px 9px calc(var(--task-r) + 10px); }
@@ -300,7 +302,7 @@ textarea.field { height: auto; min-height: 90px; padding: 12px 14px; resize: ver
 .swatch.on { color: #fff; }
 
 .btn { display: block; width: 100%; height: 52px; margin-top: 14px; border-radius: 14px; font-size: 16px; font-weight: 800; }
-.btn.primary { background: var(--primary); color: var(--primary-ink); }
+.btn.primary { background: var(--primary-solid); color: var(--primary-ink); }
 .btn.primary:disabled { opacity: 0.45; }
 .btn.ghost { background: #fff; color: var(--text); border: 1.5px dashed var(--faint); font-weight: 700; }
 .btn.soft { background: var(--surface); color: var(--text); font-weight: 700; }
@@ -320,14 +322,14 @@ textarea.field { height: auto; min-height: 90px; padding: 12px 14px; resize: ver
 .card { margin-top: 12px; padding: 12px; border-radius: 16px; background: var(--card); }
 /* 회색 카드 안의 입력칸·요일 버튼은 흰색으로 구분 */
 .card .field, .card .wd-chip, .card .row input[type="time"] { background: #fff; }
-.card .wd-chip.on { background: var(--primary); }
+.card .wd-chip.on { background: var(--primary-solid); }
 .card .row { border-bottom-color: var(--card-line); }
 .card-top { display: flex; gap: 8px; align-items: center; }
 .wd-chips { display: grid; grid-template-columns: repeat(7, 1fr); gap: 5px; padding: 12px 0 4px; }
 .wd-chip { height: 38px; border-radius: 10px; background: var(--surface); border: 1.5px solid var(--line); font-weight: 700; font-size: 14px; }
 .wd-chip.sun { color: var(--sun); }
 .wd-chip.sat { color: var(--sat); }
-.wd-chip.on { background: var(--primary); border-color: var(--primary); color: var(--primary-ink); }
+.wd-chip.on { background: var(--primary-solid); border-color: var(--primary-solid); color: var(--primary-ink); }
 .quick { display: flex; gap: 6px; padding: 10px 0 2px; margin-bottom: 32px; }
 .quick button { flex: 1; height: 34px; border-radius: 10px; background: var(--surface); border: 1.5px solid var(--line); font-size: 13px; font-weight: 700; }
 .quick button.on { border-color: var(--primary-strong); background: var(--primary-soft); color: var(--primary-soft-ink); }
@@ -459,7 +461,7 @@ textarea.field { height: auto; min-height: 90px; padding: 12px 14px; resize: ver
 .pk-day.sun { color: var(--sun); }
 .pk-day.sat { color: var(--sat); }
 .pk-day.today { box-shadow: inset 0 0 0 1.5px var(--primary); }
-.pk-day.on { background: var(--primary); color: var(--primary-ink); box-shadow: none; }
+.pk-day.on { background: var(--primary-solid); color: var(--primary-ink); box-shadow: none; }
 .pk-day:disabled { color: var(--faint); }
 .pk-today { display: block; margin: 10px auto 0; padding: 8px 18px; border-radius: 999px; background: var(--primary-soft); color: var(--primary-soft-ink); font-size: 14px; font-weight: 700; }
 .pk-today:disabled { opacity: 0.4; }
@@ -548,7 +550,7 @@ textarea.field { height: auto; min-height: 90px; padding: 12px 14px; resize: ver
 .pk-months { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 8px; }
 .pk-month { height: 48px; border-radius: 14px; font-size: 16px; font-weight: 700; color: var(--text); background: var(--surface); }
 .pk-month.today { box-shadow: inset 0 0 0 1.5px var(--primary); }
-.pk-month.on { background: var(--primary); color: var(--primary-ink); box-shadow: none; }
+.pk-month.on { background: var(--primary-solid); color: var(--primary-ink); box-shadow: none; }
 
 /* 탭바 뒤 흰색 그라데이션 (위 0% → 아래 100%): 뒤로 지나가는 내용이 덜 어수선하게 */
 .tabbar-fade {
